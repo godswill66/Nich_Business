@@ -1,0 +1,251 @@
+/* --- Base Styles --- */
+:root {
+    --primary-color: #3b5998; /* A professional blue, change for your brand */
+    --secondary-color: #6a85b9;
+    --text-color: #333;
+    --light-bg: #f4f4f4;
+    --dark-bg: #222;
+    --accent-color: #ff6b6b; /* For buttons/highlights */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-color);
+    background: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-padding {
+    padding: 60px 0;
+}
+
+.color-bg {
+    background-color: var(--light-bg);
+}
+
+h2, h3, h4 {
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+h2 { font-size: 2.5em; }
+h3 { font-size: 2em; }
+h4 { font-size: 1.5em; }
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    background: var(--accent-color);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #e65c5c;
+}
+
+/* --- Header & Navigation --- */
+.header {
+    background: var(--dark-bg);
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: url('placeholder.jpg') no-repeat center center/cover; /* CHANGE THIS IMAGE */
+    height: 80vh; 
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    /* Dark overlay for better text readability */
+    box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.5); 
+}
+
+.hero .container {
+    padding: 20px;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 3.5em;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+}
+
+/* --- Services Section --- */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.service-item {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* --- About & Testimonials --- */
+.about p, .testimonials p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.testimonial-item {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-left: 5px solid var(--primary-color);
+    max-width: 600px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.testimonial-item cite {
+    display: block;
+    text-align: right;
+    font-style: italic;
+    margin-top: 10px;
+    color: var(--secondary-color);
+}
+
+/* --- Contact Section --- */
+.contact p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--font-body);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-info {
+    text-align: center;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--dark-bg);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* --- Media Queries for Responsiveness (Mobile Optimization) --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+    }
+
+    .nav {
+        margin-top: 10px;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav ul li {
+        margin-bottom: 5px;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    .hero h2 {
+        font-size: 2em;
+    }
+}
